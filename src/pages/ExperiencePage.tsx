@@ -12,12 +12,12 @@ const ExperiencePage = () => {
     {
       year: "March 2026",
       endYear: "Present",
-      title: "DAA, BOS Member & Professor",
+      title: "DAA, BOS Member & Senior Professor",
       institution:
         "Jawaharlal Nehru Technological University – Gurajada, Vizianagaram (JNTU-GV)",
       icon: "🏛️",
       description:
-        "Leading academic audit initiatives, serving as Board of Studies (BOS) Member, and continuing academic leadership as a Professor.",
+        "Leading academic audit initiatives, serving as Board of Studies (BOS) Member, and continuing academic leadership as a Senior Professor.",
       responsibilities: [
         "Overseeing academic audits and institutional quality assurance for the university",
         "Contributing as a Board of Studies (BOS) Member to shape modern curricula",
@@ -329,7 +329,7 @@ const ExperiencePage = () => {
               </span>
               <br />
               <span className="text-sm">
-                Professor, Department of IT, JNTU-GV, Vizianagaram
+                Senior Professor, Department of IT, JNTU-GV, Vizianagaram
               </span>
             </footer>
           </blockquote>

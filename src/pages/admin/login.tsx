@@ -106,7 +106,7 @@ export default function AdminLogin() {
           </form>
 
           <div className="pt-2 border-t border-[#E7E2D8] text-center text-[11px] text-[#64748B]">
-            Dr. G. Jaya Suma · Professor of Information Technology · JNTU-GV
+            Dr. G. Jaya Suma · Senior Professor of Information Technology · JNTU-GV
           </div>
         </div>
       </div>

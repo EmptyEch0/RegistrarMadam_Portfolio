@@ -2014,7 +2014,7 @@ export const DEFAULT_DOMAINS: DomainData[] = [
         "syllabus": "1. Definition, Characteristics and Evolution of IoT\n2. IoT vs Internet, M2M and Cyber-Physical Systems\n3. Components and Enabling Technologies\n4. Three-layer and Five-layer Architectures\n5. Edge and Fog Computing Overview\n6. IoT Devices: Sensors, Actuators, Microcontrollers, RFID, NFC, GPS\n7. IoT Data: Acquisition, Transmission, Storage, Analytics, Dashboards",
         "description": "Topics: Definition, Characteristics and Evolution of IoT, IoT vs Internet, M2M and Cyber-Physical Systems, Components and Enabling Technologies, Three-layer and Five-layer Architectures, Edge and Fog Computing Overview, IoT Devices: Sensors, Actuators, Microcontrollers, RFID, NFC, GPS, IoT Data: Acquisition, Transmission, Storage, Analytics, Dashboards",
         "learningOutcomes": "Explain IoT architecture, components and enabling technologies (CO1)\nDifferentiate IoT from M2M and cyber-physical systems\nTrace the IoT data journey from sensor to dashboard",
-        "referenceMaterials": "Course Study Notes, Slides, Question Bank & Lecture Outline by Prof. G. Jaya Suma (github.com/gjayasuma/IOT)"
+        "referenceMaterials": "Course Study Notes, Slides, Question Bank & Lecture Outline by Senior Prof. G. Jaya Suma (github.com/gjayasuma/IOT)"
       },
       {
         "id": "unit-2",
@@ -2084,7 +2084,7 @@ export const DEFAULT_DOMAINS: DomainData[] = [
         "syllabus": "1. Short Range: Bluetooth/BLE, Zigbee, RFID, NFC, Wi-Fi\n2. Long Range: LoRaWAN, NB-IoT, LTE-M, 4G/5G\n3. Protocols: MQTT, CoAP, HTTP/HTTPS, AMQP, WebSockets\n4. IPv4 and IPv6, 6LoWPAN\n5. Wireless Sensor Networks\n6. Gateways, Addressing and Routing",
         "description": "Topics: Short Range: Bluetooth/BLE, Zigbee, RFID, NFC, Wi-Fi, Long Range: LoRaWAN, NB-IoT, LTE-M, 4G/5G, Protocols: MQTT, CoAP, HTTP/HTTPS, AMQP, WebSockets, IPv4 and IPv6, 6LoWPAN, Wireless Sensor Networks, Gateways, Addressing and Routing",
         "learningOutcomes": "Select appropriate communication technologies and protocols (CO2)\nCompare short-range and long-range IoT networks by range, power and bandwidth\nExplain publish-subscribe messaging with MQTT",
-        "referenceMaterials": "Course Study Notes, Slides, Question Bank & Lecture Outline by Prof. G. Jaya Suma (github.com/gjayasuma/IOT)"
+        "referenceMaterials": "Course Study Notes, Slides, Question Bank & Lecture Outline by Senior Prof. G. Jaya Suma (github.com/gjayasuma/IOT)"
       },
       {
         "id": "unit-3",
@@ -2154,7 +2154,7 @@ export const DEFAULT_DOMAINS: DomainData[] = [
         "syllabus": "1. Hardware Platforms: Arduino, ESP32, Raspberry Pi, NodeMCU\n2. Sensors and Modules\n3. IoT Cloud Architecture, Device Management, Storage and Analytics\n4. Edge Computing: Edge vs Cloud, Real-Time Processing\n5. Edge AI and Fog Computing\n6. IoT + AI: Anomaly Detection, Predictive Maintenance, Computer Vision",
         "description": "Topics: Hardware Platforms: Arduino, ESP32, Raspberry Pi, NodeMCU, Sensors and Modules, IoT Cloud Architecture, Device Management, Storage and Analytics, Edge Computing: Edge vs Cloud, Real-Time Processing, Edge AI and Fog Computing, IoT + AI: Anomaly Detection, Predictive Maintenance, Computer Vision",
         "learningOutcomes": "Develop IoT applications using Arduino/ESP32/Raspberry Pi (CO3)\nApply cloud and edge computing to IoT data (CO4)\nDesign a Sensor → ESP32 → Edge AI → Cloud → Dashboard pipeline",
-        "referenceMaterials": "Course Study Notes, Slides, Question Bank & Lecture Outline by Prof. G. Jaya Suma (github.com/gjayasuma/IOT)"
+        "referenceMaterials": "Course Study Notes, Slides, Question Bank & Lecture Outline by Senior Prof. G. Jaya Suma (github.com/gjayasuma/IOT)"
       },
       {
         "id": "unit-4",
@@ -2224,7 +2224,7 @@ export const DEFAULT_DOMAINS: DomainData[] = [
         "syllabus": "1. Security Requirements: Authentication, Authorization, Encryption\n2. Device, Network and Cloud Security\n3. Threats: Device Attacks, Eavesdropping, Spoofing, DoS, Malware, Data Leakage\n4. Data Preprocessing and Time-Series Data\n5. Visualization, Anomaly Detection and Predictive Analytics\n6. Blockchain + IoT: Smart Contracts, Data Integrity, Identity Management",
         "description": "Topics: Security Requirements: Authentication, Authorization, Encryption, Device, Network and Cloud Security, Threats: Device Attacks, Eavesdropping, Spoofing, DoS, Malware, Data Leakage, Data Preprocessing and Time-Series Data, Visualization, Anomaly Detection and Predictive Analytics, Blockchain + IoT: Smart Contracts, Data Integrity, Identity Management",
         "learningOutcomes": "Design secure IoT solutions for real-world applications (CO5)\nIdentify common IoT threats and countermeasures\nApply analytics and ML to IoT time-series data",
-        "referenceMaterials": "Course Study Notes, Slides, Question Bank & Lecture Outline by Prof. G. Jaya Suma (github.com/gjayasuma/IOT)"
+        "referenceMaterials": "Course Study Notes, Slides, Question Bank & Lecture Outline by Senior Prof. G. Jaya Suma (github.com/gjayasuma/IOT)"
       },
       {
         "id": "unit-5",
@@ -2294,7 +2294,7 @@ export const DEFAULT_DOMAINS: DomainData[] = [
         "syllabus": "1. Smart Agriculture\n2. Healthcare IoT\n3. Industrial IoT (IIoT) and Digital Twins\n4. Smart City\n5. Smart Energy\n6. Smart Transportation\n7. Smart Home\n8. Case Studies and Mini-Projects",
         "description": "Topics: Smart Agriculture, Healthcare IoT, Industrial IoT (IIoT) and Digital Twins, Smart City, Smart Energy, Smart Transportation, Smart Home, Case Studies and Mini-Projects",
         "learningOutcomes": "Develop an application-oriented IoT mini-project (CO6)\nMap sensing, networking, computing and security to domain applications\nEvaluate IoT solutions across agriculture, healthcare, industry and cities",
-        "referenceMaterials": "Course Study Notes, Slides, Question Bank & Lecture Outline by Prof. G. Jaya Suma (github.com/gjayasuma/IOT)"
+        "referenceMaterials": "Course Study Notes, Slides, Question Bank & Lecture Outline by Senior Prof. G. Jaya Suma (github.com/gjayasuma/IOT)"
       }
     ],
     "glowColor": "rgba(8, 145, 178, 0.4)",
@@ -2994,7 +2994,7 @@ export const DEFAULT_DOMAINS: DomainData[] = [
         "syllabus": "1. Complex Numbers and Linear Algebra\n2. Dirac Notation\n3. Qubits and Superposition\n4. Phase and Interference\n5. Bloch Sphere\n6. Measurement\n7. Multi-Qubit States\n8. Entanglement",
         "description": "Topics: Complex Numbers and Linear Algebra, Dirac Notation, Qubits and Superposition, Phase and Interference, Bloch Sphere, Measurement, Multi-Qubit States, Entanglement",
         "learningOutcomes": "Represent qubit states using Dirac notation and the Bloch sphere\nCompute measurement probabilities for single- and multi-qubit states\nDistinguish product states from entangled states",
-        "referenceMaterials": "Course Study Notes, Slides & Worksheets by Prof. G. Jaya Suma (github.com/gjayasuma/QC)"
+        "referenceMaterials": "Course Study Notes, Slides & Worksheets by Senior Prof. G. Jaya Suma (github.com/gjayasuma/QC)"
       },
       {
         "id": "unit-2",
@@ -3056,7 +3056,7 @@ export const DEFAULT_DOMAINS: DomainData[] = [
         "syllabus": "1. Unitary and Reversible Computing\n2. Pauli Gates\n3. Hadamard, S and T Gates\n4. Rotation Gates\n5. Multi-Qubit Gates\n6. Universal Gate Sets\n7. Bell States\n8. Quantum Teleportation\n9. Superdense Coding",
         "description": "Topics: Unitary and Reversible Computing, Pauli Gates, Hadamard, S and T Gates, Rotation Gates, Multi-Qubit Gates, Universal Gate Sets, Bell States, Quantum Teleportation, Superdense Coding",
         "learningOutcomes": "Apply single- and multi-qubit gates to quantum states\nConstruct Bell states and simple quantum circuits\nExplain teleportation and superdense coding protocols",
-        "referenceMaterials": "Course Study Notes, Slides & Worksheets by Prof. G. Jaya Suma (github.com/gjayasuma/QC)"
+        "referenceMaterials": "Course Study Notes, Slides & Worksheets by Senior Prof. G. Jaya Suma (github.com/gjayasuma/QC)"
       },
       {
         "id": "unit-3",
@@ -3118,7 +3118,7 @@ export const DEFAULT_DOMAINS: DomainData[] = [
         "syllabus": "1. Oracles and Phase Kickback\n2. Deutsch Algorithm\n3. Deutsch–Jozsa Algorithm\n4. Bernstein–Vazirani Algorithm\n5. Simon's Algorithm",
         "description": "Topics: Oracles and Phase Kickback, Deutsch Algorithm, Deutsch–Jozsa Algorithm, Bernstein–Vazirani Algorithm, Simon's Algorithm",
         "learningOutcomes": "Explain how oracles and phase kickback encode functions\nTrace the Deutsch–Jozsa and Bernstein–Vazirani algorithms\nCompare quantum and classical query complexity",
-        "referenceMaterials": "Course Study Notes, Slides & Worksheets by Prof. G. Jaya Suma (github.com/gjayasuma/QC)"
+        "referenceMaterials": "Course Study Notes, Slides & Worksheets by Senior Prof. G. Jaya Suma (github.com/gjayasuma/QC)"
       },
       {
         "id": "unit-4",
@@ -3180,7 +3180,7 @@ export const DEFAULT_DOMAINS: DomainData[] = [
         "syllabus": "1. Qiskit\n2. Cirq\n3. Q#\n4. PennyLane\n5. Amazon Braket\n6. OpenQASM\n7. Simulators vs Real Hardware\n8. Noise and Decoherence\n9. Error Mitigation\n10. Introduction to Quantum Error Correction",
         "description": "Topics: Qiskit, Cirq, Q#, PennyLane, Amazon Braket, OpenQASM, Simulators vs Real Hardware, Noise and Decoherence, Error Mitigation, Introduction to Quantum Error Correction",
         "learningOutcomes": "Build and run quantum circuits in Qiskit and other SDKs\nCompare simulator results with noisy hardware runs\nExplain decoherence, error mitigation and the idea of error correction",
-        "referenceMaterials": "Course Study Notes, Slides & Worksheets by Prof. G. Jaya Suma (github.com/gjayasuma/QC)"
+        "referenceMaterials": "Course Study Notes, Slides & Worksheets by Senior Prof. G. Jaya Suma (github.com/gjayasuma/QC)"
       },
       {
         "id": "unit-5",
@@ -3242,7 +3242,7 @@ export const DEFAULT_DOMAINS: DomainData[] = [
         "syllabus": "1. Quantum Key Distribution (BB84, E91)\n2. Post-Quantum Cryptography\n3. Quantum Machine Learning\n4. Optimization and Quantum Annealing\n5. Quantum Chemistry\n6. Industry and Careers",
         "description": "Topics: Quantum Key Distribution (BB84, E91), Post-Quantum Cryptography, Quantum Machine Learning, Optimization and Quantum Annealing, Quantum Chemistry, Industry and Careers",
         "learningOutcomes": "Explain how QKD detects eavesdropping\nContrast quantum cryptography with post-quantum cryptography\nIdentify application areas and career paths in quantum computing",
-        "referenceMaterials": "Course Study Notes, Slides & Worksheets by Prof. G. Jaya Suma (github.com/gjayasuma/QC)"
+        "referenceMaterials": "Course Study Notes, Slides & Worksheets by Senior Prof. G. Jaya Suma (github.com/gjayasuma/QC)"
       }
     ],
     "glowColor": "rgba(59, 130, 246, 0.4)",

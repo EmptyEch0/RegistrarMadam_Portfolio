@@ -56,7 +56,7 @@ const DEFAULT_CAROUSEL_SLIDES: CarouselSlide[] = [
     id: "slide-research-governance",
     tag: "Institutional Leadership",
     badge: "Academic Portfolio",
-    title: "Dr. G. Jaya Suma — Professor of IT",
+    title: "Dr. G. Jaya Suma — Senior Professor of IT",
     subtitle:
       "With over 24 years of distinguished leadership in academic governance, research innovations in Quantum Computing, Machine Learning, and curriculum design.",
     highlightText: "Explore over 50+ publications and national initiatives",

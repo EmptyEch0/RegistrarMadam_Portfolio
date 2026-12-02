@@ -110,7 +110,7 @@ const AboutPage = () => {
                     <div className="aspect-[3/4] w-full max-h-[480px] overflow-hidden bg-muted/40">
                       <img
                         src={RegistrarImage}
-                        alt="Dr. G. Jayasuma - Professor of Information Technology & DAA"
+                        alt="Dr. G. Jayasuma - Senior Professor of Information Technology & DAA"
                         className="w-full h-full object-cover object-top hover:scale-[1.03] transition-transform duration-500 ease-out"
                         loading="lazy"
                       />
@@ -125,7 +125,7 @@ const AboutPage = () => {
                         Director of Academic Audit (DAA)
                       </p>
                       <p className="text-xs text-muted-foreground mt-1">
-                        BOS Member · Professor of IT, JNTU-GV
+                        BOS Member · Senior Professor of IT, JNTU-GV
                       </p>
 
                       <div className="mt-4 pt-3 border-t border-border/60 flex flex-wrap gap-1.5">
@@ -182,7 +182,7 @@ const AboutPage = () => {
                   Department of Information Technology at JNTU-GV, University
                   College of Engineering, Vizianagaram (2013–2022), and has
                   recently completed her tenure as the University Registrar of JNTU-GV 
-                  (2023–2026). She is currently serving as the Director of Academic Audit (DAA) and BOS Member, alongside her role as a Professor in the Department of Information Technology at JNTU-GV, Vizianagaram, Andhra Pradesh.
+                  (2023–2026). She is currently serving as the Director of Academic Audit (DAA) and BOS Member, alongside her role as a Senior Professor in the Department of Information Technology at JNTU-GV, Vizianagaram, Andhra Pradesh.
                 </p>
 
                 <p className="hover:text-foreground transition-colors">
@@ -218,7 +218,7 @@ const AboutPage = () => {
                     — Dr. G. Jayasuma
                   </div>
                   <div className="text-xs sm:text-sm font-semibold text-accent tracking-wide">
-                    DAA, BOS Member & Professor, Dept. of IT, JNTU-GV
+                    DAA, BOS Member & Senior Professor, Dept. of IT, JNTU-GV
                   </div>
                 </div>
               </blockquote>

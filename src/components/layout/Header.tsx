@@ -155,7 +155,7 @@ export function Header() {
                 Dr. G. Jaya Suma
               </span>
               <span className="text-[10px] md:text-[11px] xl:text-xs text-muted-foreground font-medium tracking-wide whitespace-nowrap">
-                Professor of Information Technology · JNTU-GV
+                Senior Professor of Information Technology · JNTU-GV
               </span>
             </Link>
 

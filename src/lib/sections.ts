@@ -82,7 +82,7 @@ export function sectionFor(pathname: string): SectionId | null {
 /** Forum categories; ids must match the check constraint in supabase/discussions.sql. */
 export const DISCUSSION_CATEGORIES = [
   { id: "general", label: "General" },
-  { id: "ask-professor", label: "Ask the Professor" },
+  { id: "ask-professor", label: "Ask the Senior Professor" },
   { id: "quantum-computing", label: "Quantum Computing" },
   { id: "data-science", label: "Data Science" },
   { id: "machine-learning", label: "Machine Learning" },

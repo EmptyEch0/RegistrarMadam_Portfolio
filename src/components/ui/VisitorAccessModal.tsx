@@ -199,7 +199,7 @@ export function VisitorAccessModal({
           {/* Privacy Note */}
           <div className="mt-5 pt-4 border-t border-border/60 flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground text-center">
             <ShieldCheck size={13} className="text-emerald-500 shrink-0" />
-            <span>Recorded in professor's admin portal for learner attendance & ranking.</span>
+            <span>Recorded in senior professor's admin portal for learner attendance & ranking.</span>
           </div>
         </motion.div>
       </div>

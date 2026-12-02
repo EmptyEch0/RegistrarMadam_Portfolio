@@ -442,9 +442,9 @@ export default function QLearnPage({ isAdminPortal = false }: { isAdminPortal?: 
 
   // Dynamic SEO Title & Meta update for QLearn
   useEffect(() => {
-    const defaultTitle = "QLearn Platform | AI, Quantum Computing & Word Connect Puzzles | Dr. G. Jaya Suma";
+    const defaultTitle = "QLearn Platform | AI, Quantum Computing & Word Connect Puzzles | Dr. G. Jaya Suma, Senior Professor of IT";
     if (activeDomain) {
-      document.title = `${activeDomain.name} Course & Modules | QLearn Platform · Dr. G. Jaya Suma`;
+      document.title = `${activeDomain.name} Course & Modules | QLearn · Dr. G. Jaya Suma, Senior Professor of IT`;
     } else if (activeTab === "puzzles") {
       document.title = "Interactive Word Connect Puzzles & Live Ranks | QLearn Platform";
     } else {

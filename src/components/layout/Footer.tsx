@@ -64,7 +64,7 @@ export function Footer() {
               Dr. G. Jaya Suma
             </h3>
             <p className="text-primary-foreground/80 leading-relaxed text-sm max-w-xl">
-              Professor of Information Technology, Director of Academic Audit (DAA), and BOS Member at JNTU-GV Gurajada University. Mentoring students, fostering innovation, and advancing academic excellence with over nearly three decades of distinguished leadership.
+              Senior Professor of Information Technology, Director of Academic Audit (DAA), and BOS Member at JNTU-GV Gurajada University. Mentoring students, fostering innovation, and advancing academic excellence with over nearly three decades of distinguished leadership.
             </p>
           </div>
 
@@ -245,7 +245,7 @@ export function Footer() {
         <div className="mt-12 pt-8 border-t border-primary-foreground/15">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
             <p className="text-primary-foreground/60 text-xs md:text-sm">
-              © {currentYear} Dr. G. Jaya Suma · Professor of Information Technology, JNTU-GV. All rights reserved.
+              © {currentYear} Dr. G. Jaya Suma · Senior Professor of Information Technology, JNTU-GV. All rights reserved.
             </p>
 
             <a

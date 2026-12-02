@@ -1,80 +1,86 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://registrar-portfolio.lovable.app/</loc>
-    <lastmod>2026-09-26</lastmod>
+    <loc>https://www.jayasuma.com/</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://registrar-portfolio.lovable.app/discuss</loc>
-    <lastmod>2026-11-17</lastmod>
+    <loc>https://www.jayasuma.com/discuss</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://registrar-portfolio.lovable.app/profile</loc>
-    <lastmod>2026-11-17</lastmod>
+    <loc>https://www.jayasuma.com/profile</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://registrar-portfolio.lovable.app/about</loc>
-    <lastmod>2026-09-26</lastmod>
+    <loc>https://www.jayasuma.com/about</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://registrar-portfolio.lovable.app/experience</loc>
-    <lastmod>2026-09-26</lastmod>
+    <loc>https://www.jayasuma.com/experience</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://registrar-portfolio.lovable.app/publications</loc>
-    <lastmod>2026-09-26</lastmod>
+    <loc>https://www.jayasuma.com/publications</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://registrar-portfolio.lovable.app/achievements</loc>
-    <lastmod>2026-09-26</lastmod>
+    <loc>https://www.jayasuma.com/achievements</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://registrar-portfolio.lovable.app/scholars</loc>
-    <lastmod>2026-09-26</lastmod>
+    <loc>https://www.jayasuma.com/scholars</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://registrar-portfolio.lovable.app/learning-symposium</loc>
-    <lastmod>2026-09-26</lastmod>
+    <loc>https://www.jayasuma.com/projects</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://registrar-portfolio.lovable.app/education</loc>
-    <lastmod>2026-09-26</lastmod>
+    <loc>https://www.jayasuma.com/learning-symposium</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://registrar-portfolio.lovable.app/media</loc>
-    <lastmod>2026-09-26</lastmod>
+    <loc>https://www.jayasuma.com/education</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.jayasuma.com/media</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://registrar-portfolio.lovable.app/qlearn</loc>
-    <lastmod>2026-09-26</lastmod>
+    <loc>https://www.jayasuma.com/qlearn</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://registrar-portfolio.lovable.app/contact</loc>
-    <lastmod>2026-09-26</lastmod>
+    <loc>https://www.jayasuma.com/contact</loc>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
