@@ -12,17 +12,17 @@ const ExperiencePage = () => {
     {
       year: "March 2026",
       endYear: "Present",
-      title: "DAA, BOS Member & Senior Professor",
+      title: "Professor & Director, Academic Planning",
       institution:
         "Jawaharlal Nehru Technological University – Gurajada, Vizianagaram (JNTU-GV)",
       icon: "🏛️",
       description:
-        "Leading academic audit initiatives, serving as Board of Studies (BOS) Member, and continuing academic leadership as a Senior Professor.",
+        "Directing academic planning at JNTU-GV while continuing teaching, research and Ph.D. guidance as Professor of Information Technology.",
       responsibilities: [
-        "Overseeing academic audits and institutional quality assurance for the university",
-        "Contributing as a Board of Studies (BOS) Member to shape modern curricula",
-        "Delivering lectures and guiding Ph.D. scholars in Computer Science and Data Mining",
-        "Developing modern curricula and academic programs",
+        "Recruitment Nodal Officer for JNTU-GV Recruitment 2026",
+        "BoS Chairperson – IT, AI & Emerging Technologies (all CSE allied courses)",
+        "Coordinator and Governing Council Member, Quantum Amaravati Innovation Centre (QAIC)",
+        "Teaching and guiding Ph.D. scholars in AI, Machine Learning and Data Mining",
       ],
     },
     {
@@ -49,7 +49,7 @@ const ExperiencePage = () => {
         "Department of Information Technology, JNTU-GV University College of Engineering, Vizianagaram",
       icon: "🎓",
       description:
-        "Academic leadership with focus on curriculum development, research, and student outcomes.",
+        "Head of the Department from Sept 2014 to Aug 2022, with focus on curriculum development, research, and student outcomes.",
     },
     {
       year: "Sept 2003",
@@ -82,14 +82,17 @@ const ExperiencePage = () => {
      COMMITTEE & GOVERNANCE
      =========================== */
   const committees = [
-    {
-      year: "2023",
-      endYear: "Present",
-      title: "Member – Academic Council & Executive Council",
-      institution: "JNTU-GV, Vizianagaram",
-      description:
-        "Participating in key decision-making bodies responsible for academic planning, policy formulation, and governance.",
-    },
+    { year: "March 2026", endYear: "Present", title: "Director, Academic Planning", institution: "JNTU-GV, Vizianagaram" },
+    { year: "Current", title: "Governing Council Member", institution: "Quantum Amaravati Innovation Centre (QAIC), Andhra Pradesh" },
+    { year: "Sept 2025", endYear: "Aug 2026", title: "Director, Alumni Relations", institution: "JNTU-GV, Vizianagaram" },
+    { year: "Aug 2023", endYear: "March 2026", title: "Registrar", institution: "JNTU-GV, Vizianagaram" },
+    { year: "Aug 2022", endYear: "March 2024", title: "Director, IIIP&T", institution: "JNTU-GV, Vizianagaram" },
+    { year: "2022", endYear: "Present", title: "BoS Chairperson (IT, AI & Emerging Technologies)", institution: "JNTU-GV, Vizianagaram" },
+    { year: "2022", endYear: "2025", title: "Executive Council Member", institution: "JNTU-GV, Vizianagaram" },
+    { year: "Aug 2022", endYear: "Aug 2023", title: "Director (i/c), Faculty Development Cell", institution: "JNTU-GV, Vizianagaram" },
+    { year: "July 2022", endYear: "Aug 2023", title: "Director of Academic Audit & Planning (i/c) & OSD", institution: "JNTU-GV, Vizianagaram" },
+    { year: "May 2020", endYear: "Oct 2022", title: "Special Officer", institution: "Tribal Engineering College, JNTU-GV, Kurupam" },
+    { year: "Jan 2020", endYear: "Sept 2022", title: "IQAC Coordinator", institution: "JNTU-GV, Vizianagaram" },
     {
       year: "2018",
       endYear: "Present",
@@ -98,6 +101,9 @@ const ExperiencePage = () => {
       description:
         "Contributed to examination reforms, curriculum restructuring, and quality assurance initiatives.",
     },
+    { year: "Sept 2017", endYear: "July 2023", title: "Convener, Women Empowerment & Grievance Cell", institution: "JNTU-GV, Vizianagaram", description: "Secretary & Member, 2014 – 2017." },
+    { year: "2017", endYear: "2022", title: "BoS Chairperson (UG & PG), Dept. of IT", institution: "College of Engineering Vizianagaram" },
+    { year: "Sept 2014", endYear: "Aug 2022", title: "Head, Dept. of Information Technology", institution: "University College of Engineering, Vizianagaram" },
   ];
 
   /* ===========================
@@ -218,7 +224,7 @@ const ExperiencePage = () => {
             <div className="flex items-center gap-3 mb-2">
               <Award className="h-7 w-7 text-accent" />
               <h2 className="text-3xl md:text-4xl font-semibold text-primary font-serif">
-                Committee & Governance Roles
+                Administrative & Governance Roles
               </h2>
             </div>
             <p className="text-muted-foreground text-lg">
@@ -329,7 +335,7 @@ const ExperiencePage = () => {
               </span>
               <br />
               <span className="text-sm">
-                Senior Professor, Department of IT, JNTU-GV, Vizianagaram
+                Professor & Director, Academic Planning, JNTU-GV, Vizianagaram
               </span>
             </footer>
           </blockquote>

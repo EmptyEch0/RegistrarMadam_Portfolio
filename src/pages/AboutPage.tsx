@@ -50,8 +50,21 @@ const AboutPage = () => {
   const highlights = [
     { label: "Experience", value: "24+ Years", sub: "Teaching & Research" },
     { label: "Former Registrar", value: "JNTU-GV", sub: "2023 – 2026" },
-    { label: "Current Leadership", value: "DAA", sub: "BOS Member" },
+    { label: "Current Leadership", value: "Director", sub: "Academic Planning" },
     { label: "Specialization", value: "CSE", sub: "B.Tech, M.Tech, Ph.D." },
+  ];
+
+  // Academic & Research Highlights, from the 2026 biodata
+  const researchStats = [
+    ["6", "Ph.D. Awarded"], ["2", "Ph.D. Submitted"], ["8", "Ph.D. Ongoing Scholars"],
+    ["53", "International Journal Papers"], ["22", "International Conference Papers"], ["6", "National Conference Papers"],
+    ["2", "Books Authored"], ["5", "Book Chapters"], ["5", "Patents / Designs Published"],
+    ["24", "Invited Talks"], ["10", "Sessions Chaired"], ["2", "Countries Visited (USA, Malaysia)"],
+  ];
+
+  const interests = [
+    "Artificial Intelligence", "Machine Learning", "Deep Learning", "IoT",
+    "AIoT", "Data Mining", "Soft Computing", "Quantum Computing",
   ];
 
   return (
@@ -110,7 +123,7 @@ const AboutPage = () => {
                     <div className="aspect-[3/4] w-full max-h-[480px] overflow-hidden bg-muted/40">
                       <img
                         src={RegistrarImage}
-                        alt="Dr. G. Jayasuma - Senior Professor of Information Technology & DAA"
+                        alt="Dr. G. Jaya Suma - Professor & Director, Academic Planning"
                         className="w-full h-full object-cover object-top hover:scale-[1.03] transition-transform duration-500 ease-out"
                         loading="lazy"
                       />
@@ -122,10 +135,10 @@ const AboutPage = () => {
                         Dr. G. Jaya Suma
                       </h3>
                       <p className="text-sm font-medium text-accent mt-0.5">
-                        Director of Academic Audit (DAA)
+                        Director, Academic Planning
                       </p>
                       <p className="text-xs text-muted-foreground mt-1">
-                        BOS Member · Senior Professor of IT, JNTU-GV
+                        Professor of IT · BoS Chairperson, JNTU-GV
                       </p>
 
                       <div className="mt-4 pt-3 border-t border-border/60 flex flex-wrap gap-1.5">
@@ -178,24 +191,34 @@ const AboutPage = () => {
                   Dr. G. Jayasuma holds a B.Tech, M.Tech, and Ph.D. in Computer
                   Science & Engineering with specialization in Data Mining, and has over 24
                   years of experience in teaching, research, and academic
-                  administration. She has served as Professor and Head of the
+                  administration of engineering education. She has served as Head of the
                   Department of Information Technology at JNTU-GV, University
-                  College of Engineering, Vizianagaram (2013–2022), and has
-                  recently completed her tenure as the University Registrar of JNTU-GV 
-                  (2023–2026). She is currently serving as the Director of Academic Audit (DAA) and BOS Member, alongside her role as a Senior Professor in the Department of Information Technology at JNTU-GV, Vizianagaram, Andhra Pradesh.
+                  College of Engineering, Vizianagaram (2014–2022), and as the
+                  University Registrar of JNTU-GV (2023–2026). She is currently
+                  serving as Professor of Information Technology and Director,
+                  Academic Planning at JNTU-GV, Vizianagaram, Andhra Pradesh,
+                  alongside her roles as BoS Chairperson for IT, AI & Emerging
+                  Technologies and Coordinator of the Quantum Amaravati
+                  Innovation Centre (QAIC).
                 </p>
 
                 <p className="hover:text-foreground transition-colors">
-                  She has held key leadership roles including Director of Faculty
-                  Development, Director of Industry–Institute Interaction, and
-                  Director (i/c) of Placements & Training, contributing
+                  She has held key leadership roles including Director, Alumni
+                  Relations; Director, Industry Institute Interaction, Placements
+                  & Training (IIIP&T); Director (i/c), Faculty Development Cell;
+                  Director of Academic Audit & Planning (i/c) & OSD; Special
+                  Officer, Tribal Engineering College, Kurupam; IQAC Coordinator;
+                  and Executive Council Member of JNTU-GV (2022–2025), contributing
                   significantly to faculty empowerment, industry collaboration,
                   and student career development.
                 </p>
 
                 <p className="hover:text-foreground transition-colors">
-                  Recognized for her commitment to educational excellence and
-                  academic leadership, Dr. Jayasuma continues to play a vital
+                  Author of Artificial Intelligence of Things (AIoT): Foundations,
+                  Architecture and Applications (PHI, 2026) and Artificial
+                  Intelligence & Machine Learning (2022), she has guided 6 Ph.D.
+                  scholars and received the Lifetime Achievement Award for
+                  Academic Leadership (2024). Dr. Jayasuma continues to play a vital
                   role in advancing the academic and institutional growth of
                   JNTU-GV.
                 </p>
@@ -218,7 +241,7 @@ const AboutPage = () => {
                     — Dr. G. Jayasuma
                   </div>
                   <div className="text-xs sm:text-sm font-semibold text-accent tracking-wide">
-                    DAA, BOS Member & Senior Professor, Dept. of IT, JNTU-GV
+                    Professor & Director, Academic Planning, JNTU-GV
                   </div>
                 </div>
               </blockquote>
@@ -244,12 +267,35 @@ const AboutPage = () => {
                   </div>
                   <div className="flex items-start gap-2.5">
                     <CheckCircle2 size={16} className="text-accent shrink-0 mt-0.5" />
-                    <span>Active Board of Studies (BOS) Member shaping university curricula and standards</span>
+                    <span>BoS Chairperson for IT, AI & Emerging Technologies, shaping university curricula and standards</span>
                   </div>
                 </div>
               </div>
 
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Academic & Research Highlights */}
+      <section className="pb-20">
+        <div className="container-wide px-4 sm:px-6 lg:px-12 xl:px-16">
+          <SectionHeading
+            title="Academic & Research Highlights"
+            subtitle="Research guidance, publications and scholarly output at a glance"
+          />
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            {researchStats.map(([n, label]) => (
+              <div key={label} className="p-4 rounded-xl bg-card border border-border/60 border-t-4 border-t-accent text-center shadow-sm">
+                <div className="font-serif text-3xl font-bold text-primary">{n}</div>
+                <span className="text-[11px] uppercase tracking-wider text-muted-foreground block mt-1 leading-snug">{label}</span>
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-wrap justify-center gap-2 mt-8">
+            {interests.map((t) => (
+              <span key={t} className="px-3.5 py-1 rounded-full border border-accent/40 bg-accent/5 text-sm text-primary">{t}</span>
+            ))}
           </div>
         </div>
       </section>

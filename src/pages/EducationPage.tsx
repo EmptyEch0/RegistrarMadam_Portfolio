@@ -140,6 +140,8 @@ const EducationPage = () => {
         "Deep Learning",
         "Soft Computing",
         "Internet of Things",
+        "AIoT",
+        "Quantum Computing",
       ],
     },
     {
@@ -149,6 +151,7 @@ const EducationPage = () => {
     {
       category: "Board Positions",
       items: [
+        "BoS Chairperson – IT, AI & Emerging Technologies (all CSE allied courses), JNTU-GV, from 2022 to till date",
         "Chairperson BOS, Dept. of Information Technology (2017-2022)",
         "Member of Board of Studies for 3 years (2007-2010) in the Dept of CSE, GIT, GITAM University",
         "Chairperson for Board of Studies for PG Courses from June 2017 JNTUK, University College of Engineering (A), Department of Information Technology",
@@ -159,7 +162,7 @@ const EducationPage = () => {
     {
       category: "Research Guidance (Ph.D. Awarded)",
       items: [
-        "Guided 6 PhDs & Eight Scholars are currently working for PhD",
+        "Guided 6 Ph.D. scholars to award; 2 Ph.D. theses submitted and 8 scholars currently pursuing Ph.D.",
         "RVS Lalitha (Roll No. 09022P0544) – Ph.D. thesis titled “Vehicular Ad Hoc Networks: Pile-ups in Data Dissemination”, awarded in March 2017 under the Department of CSE, JNTUK, Kakinada.",
         "Mrs. P. Aruna Kumari (Roll No. 3022P0506) – Ph.D. thesis titled “Design and Development of Efficient Feature Selection Mechanisms at Feature Level in Multimodal Biometric System for Person Identification”, awarded in November 2020 under the Department of CSE, JNTUK, Kakinada.",
         "Ms. S. Sureka (Roll No. 13022P0507) – Ph.D. thesis titled “A Machine Learning Framework for Early Risk Prediction of Diabetes Comorbidity in Thyroid Patients”, awarded in July 2021 under the Department of CSE, JNTUK, Kakinada.",
@@ -174,17 +177,34 @@ const EducationPage = () => {
     {
       category: "Leadership Roles",
       items: [
-        "Senior Professor, Department of Information Technology, JNTU-GV, from March 2026 to till date",
+        "Professor & Director, Academic Planning, JNTU-GV, from March 2026 to till date",
+        "Governing Council Member, Quantum Amaravati Innovation Centre (QAIC), Andhra Pradesh – till date",
+        "Director, Alumni Relations, from September 2025 to August 2026",
         "Registrar, JNTU-GV, from 03-08-2023 to March 2026",
-        "Head, Department of Information Technology, JNTUK, University College of Engineering (A), from 25th September 2014 to till date",
+        "Director, IIIP&T, JNTU-GV, from August 2022 to March 2024",
+        "Executive Council Member, JNTU-GV, from 2022 to 2025",
+        "Director (i/c), Faculty Development Cell, from August 2022 to August 2023",
+        "Director of Academic Audit & Planning (i/c) & OSD, JNTU-GV, from July 2022 to August 2023",
+        "Special Officer, Tribal Engineering College, JNTU-GV, Kurupam, from May 2020 to October 2022",
+        "IQAC Coordinator, from January 2020 to September 2022",
+        "Head, Department of Information Technology, JNTUK, University College of Engineering (A), from 25th September 2014 to August 2022",
         "Member of College Academic Council JNTUK, University College of Engineering (A), 13-07-2017 to till date",
       ],
     },
     {
       category: "Committee Positions",
       items: [
+        "Recruitment Nodal Officer – JNTU-GV Recruitment 2026",
+        "Coordinator, Quantum Amaravati Innovation Centre (QAIC Portal) – till date",
+        "Chairperson – Women Empowerment and Grievance Cell, JNTU-GV – till date",
+        "SPOC, Smart India Hackathon 2026",
+        "Nodal Officer, Yoga Andhra 2025 – JNTUGV",
+        "Nodal Officer, Entrepreneurship & Skill Development Programme (2025) – conducted a 20-day skill development programme for 28 affiliated colleges; ₹35 lakhs funded by MSME",
+        "Coordinator, NEP-2020 Orientation & Sensitization Programme (UGC Malaviya Mission Teacher Training Programme), JNTUGV",
+        "Developing video lectures and content for the Quantum Technologies (Minor) Programme initiated by APSCHE (www.apschelmsmoocs.org) – till date",
+        "Course Coordinator – designed and conducted Emerging Technologies Certificate Courses: Machine Learning & Deep Learning, AI & its Tools, Fundamentals of Quantum Computing, IoT and Cybersecurity",
         "Nominated as Single Point of Contact (SPOC) for NPTEL Local Chapter in JNTUK, University College of Engineering (A), VZM from July 2017 to till date",
-        "Convener for Women Empowerment & Grievance Cell, JNTUK, University College of Engineering (A) from September 2017 to Till Date",
+        "Convener for Women Empowerment & Grievance Cell, JNTUK, University College of Engineering (A) from September 2017 to July 2023",
         "Secretary & Member for Women Empowerment & Grievance Cell from January 2014-August 2017",
         "Coordinator for SC/ST cell from January 2014-April 2017",
         "Convener for Fact finding Committee every year provisional affiliation of private college under JNTUK",
@@ -237,7 +257,7 @@ const EducationPage = () => {
         "Life Member of Indian Society for Technical Education (ISTE) – ID: LM44520",
         "Faculty Sponsor of IEEE Women in Engineering (WIE)",
         "Faculty Sponsor of ACM Chapter",
-        "Fellow Member of The Institution of Engineers (India)",
+        "Fellow Member of The Institution of Engineers (India) – F-1298005",
       ],
     },
     {
@@ -250,6 +270,7 @@ const EducationPage = () => {
     {
       category: "Book Publications",
       items: [
+        "Author of a book titled 'Artificial Intelligence of Things (AIoT): Foundations, Architecture and Applications' – Published by PHI Learning (www.phindia.com), 2026",
         "Author of a book titled 'Artificial Intelligence & Machine Learning' – Published by GCS Publishers India, 2022",
         "FGANN: A Hybrid Approach for Medical Diagnosing – International Conference on Computational Intelligence and Big Data Analytics, Springer, December 2018",
         "Swarm Intelligence and Variable Precision Rough Set Model: A Hybrid Approach for Classification – Computational Intelligence Techniques in Health Care, Springer Briefs in Applied Sciences and Technology, 2016",
@@ -441,8 +462,8 @@ const EducationPage = () => {
             {[
               { number: "30+", label: "Workshops Organized", icon: Users, delay: "0" },
               { number: "50+", label: "Workshops Attended", icon: BookOpen, delay: "100" },
-              { number: "5+", label: "PhDs Guided", icon: GraduationCap, delay: "200" },
-              { number: "50+", label: "Journal Publications", icon: Award, delay: "300" },
+              { number: "6", label: "Ph.D.s Awarded", icon: GraduationCap, delay: "200" },
+              { number: "53", label: "International Journal Papers", icon: Award, delay: "300" },
             ].map((item, index) => {
               const Icon = item.icon;
               return (

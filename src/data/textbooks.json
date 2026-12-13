@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "title": "Artificial Intelligence of Things (AIoT): Foundations, Architecture and Applications",
+    "authors": "G. Jaya Suma",
+    "publisher": "PHI Learning",
+    "kind": "book",
+    "year": 2026,
+    "link": "https://www.phindia.com"
+  },
+  {
+    "title": "Artificial Intelligence & Machine Learning",
+    "authors": "G. Jaya Suma",
+    "publisher": "GCS Publishers India",
+    "kind": "book",
+    "year": 2022,
+    "link": ""
+  },
+  {
+    "title": "FGANN: A Hybrid Approach for Medical Diagnosing",
+    "authors": "G. Jaya Suma, P.Aruna Kumari",
+    "publisher": "Springer",
+    "kind": "chapter",
+    "year": 2018,
+    "link": ""
+  },
+  {
+    "title": "Swarm Intelligence and Variable Precision Rough Set Model: A Hybrid Approach for Classification",
+    "authors": "G. Jaya Suma, S. Surekha",
+    "publisher": "Springer",
+    "kind": "chapter",
+    "year": 2016,
+    "link": ""
+  },
+  {
+    "title": "A Comparative Study of Various Minutiae Extraction Methods for Fingerprint Recognition based on Score Level Fusion",
+    "authors": "G. Jaya Suma, P.Aruna Kumari",
+    "publisher": "Springer",
+    "kind": "chapter",
+    "year": 2016,
+    "link": ""
+  },
+  {
+    "title": "Vehicular Ad hoc Networks: Trimming pile-ups in Data Dissemination using HTPVANET Algorithm",
+    "authors": "G. Jaya Suma, R.V.S. Lalitha",
+    "publisher": "Springer",
+    "kind": "chapter",
+    "year": 2016,
+    "link": ""
+  }
+]

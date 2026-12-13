@@ -74,7 +74,7 @@ const HomePage = () => {
     },
     {
       icon: BookOpen,
-      number: "50+",
+      number: "80+",
       label: "Publications",
     },
     {
@@ -106,7 +106,7 @@ const HomePage = () => {
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-accent/10 text-accent rounded-sm mb-5 border border-accent/20 shadow-xs">
                 <GraduationCap size={16} />
                 <span className="text-xs md:text-sm font-semibold tracking-wider uppercase">
-                  Senior Professor of Information Technology · JNTU-GV
+                  Director, Academic Planning · JNTU-GV
                 </span>
               </div>
 
@@ -114,13 +114,13 @@ const HomePage = () => {
                 Dr. G. Jaya Suma
               </h1>
               <p className="text-base md:text-lg font-medium text-accent tracking-wide mb-6">
-                Senior Professor of Information Technology, JNTU-GV
+                Professor of Information Technology, JNTU-GV
               </p>
 
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8 max-w-xl">
-                Senior Professor at JNTU-GV, with nearly three decades of
-                distinguished service in academic governance, institutional
-                leadership, and educational excellence.
+                Professor and Director, Academic Planning at JNTU-GV, with 24+ years
+                of distinguished service in teaching, research, and the
+                administration of engineering education.
               </p>
 
               {/* Quote */}
@@ -178,7 +178,7 @@ const HomePage = () => {
                 <div className="relative aspect-[3/4] rounded-sm overflow-hidden shadow-xl">
                   <img
                     src={RegistrarImage}
-                    alt="Dr. G. JayaSuma - Senior Professor of Information Technology"
+                    alt="Dr. G. Jaya Suma - Professor & Director, Academic Planning, JNTU-GV"
                     className="w-full h-full object-cover object-top"
                     loading="lazy"
                   />

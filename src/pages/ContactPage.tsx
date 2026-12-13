@@ -192,12 +192,12 @@ const ContactPage = () => {
     {
       icon: Mail,
       title: "Email",
-      content: ["gjsuma.it@jntugvcev.edu.in"],
+      content: ["gjsuma.it@jntugvcev.edu.in", "dap@jntugv.edu.in", "gjssuma@gmail.com"],
     },
     {
       icon: Phone,
       title: "Phone",
-      content: ["+91 08922294316"],
+      content: ["+91 98491 98738", "+91 88973 44078"],
     },
     {
       icon: Clock,
