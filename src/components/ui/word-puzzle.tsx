@@ -17,10 +17,23 @@ const readSavedName = () => {
   }
 };
 
+// A word placed on a hand-made grid: path is a list of [row, col] cells
+export interface FixedWord {
+  label: string;
+  clue?: string;
+  explanation?: string;
+  path: number[][];
+}
+
 export interface WordPuzzleData {
   id: string;
   title: string;
   words: string[];
+  description?: string;
+  // Hand-made puzzle: fixed letter grid (one string per row) and word paths
+  grid?: string[];
+  fixed?: FixedWord[];
+  diagonal?: boolean;
 }
 
 interface PlacedWord {
@@ -28,30 +41,35 @@ interface PlacedWord {
   answer: string;
   cells: number[];
   color: string;
+  clue?: string;
+  explanation?: string;
 }
 
 interface PuzzleLayout {
-  size: number;
+  rows: number;
+  cols: number;
+  diagonal: boolean;
   letters: string[];
   placed: PlacedWord[];
 }
 
-const WORD_COLORS = ["#0891b2", "#7c3aed", "#db2777", "#16a34a", "#ea580c", "#2563eb", "#ca8a04", "#dc2626"];
+const WORD_COLORS = ["#0891b2", "#7c3aed", "#db2777", "#16a34a", "#ea580c", "#2563eb", "#ca8a04", "#dc2626", "#0d9488", "#9333ea"];
 
 const randomItem = <T,>(items: T[]) => items[Math.floor(Math.random() * items.length)];
 
-const neighbours = (cell: number, size: number) => {
-  const r = Math.floor(cell / size);
-  const c = cell % size;
+const neighbours = (cell: number, rows: number, cols: number, diagonal = false) => {
+  const r = Math.floor(cell / cols);
+  const c = cell % cols;
   const result: number[] = [];
-  if (r > 0) result.push(cell - size);
-  if (r < size - 1) result.push(cell + size);
-  if (c > 0) result.push(cell - 1);
-  if (c < size - 1) result.push(cell + 1);
+  for (let dr = -1; dr <= 1; dr++) {
+    for (let dc = -1; dc <= 1; dc++) {
+      if ((dr === 0 && dc === 0) || (!diagonal && dr !== 0 && dc !== 0)) continue;
+      const rr = r + dr, cc = c + dc;
+      if (rr >= 0 && rr < rows && cc >= 0 && cc < cols) result.push(rr * cols + cc);
+    }
+  }
   return result;
 };
-
-const isAdjacent = (a: number, b: number, size: number) => neighbours(a, size).includes(b);
 
 // Random path through every cell of the grid (snake start, scrambled with "backbite" moves)
 const randomGridPath = (size: number) => {
@@ -65,7 +83,7 @@ const randomGridPath = (size: number) => {
   for (let k = 0; k < moves; k++) {
     if (Math.random() < 0.5) path.reverse();
     const end = path[path.length - 1];
-    const options = neighbours(end, size).filter((n) => n !== path[path.length - 2]);
+    const options = neighbours(end, size, size).filter((n) => n !== path[path.length - 2]);
     const pivot = path.indexOf(randomItem(options));
     path = [...path.slice(0, pivot + 1), ...path.slice(pivot + 1).reverse()];
   }
@@ -73,7 +91,24 @@ const randomGridPath = (size: number) => {
 };
 
 // Lay the words end to end along the random path; leftover cells stay empty
-const buildPuzzle = (words: string[]): PuzzleLayout => {
+const buildPuzzle = ({ words, grid, fixed, diagonal = false }: WordPuzzleData): PuzzleLayout => {
+  if (grid && fixed) {
+    const cols = grid[0].length;
+    return {
+      rows: grid.length,
+      cols,
+      diagonal,
+      letters: grid.join("").split(""),
+      placed: fixed.map((f, idx) => ({
+        label: f.label.toUpperCase(),
+        answer: f.label.toUpperCase().replace(/[^A-Z0-9]/g, ""),
+        cells: f.path.map(([r, c]) => r * cols + c),
+        color: WORD_COLORS[idx % WORD_COLORS.length],
+        clue: f.clue,
+        explanation: f.explanation,
+      })),
+    };
+  }
   const entries = words
     .map((label) => ({ label, answer: label.toUpperCase().replace(/[^A-Z]/g, "") }))
     .sort(() => Math.random() - 0.5);
@@ -93,7 +128,9 @@ const buildPuzzle = (words: string[]): PuzzleLayout => {
 
   // Keep the word list (and its colours) in the order it was given
   return {
-    size,
+    rows: size,
+    cols: size,
+    diagonal: false,
     letters,
     placed: words.map((w, idx) => ({
       ...placedByLabel.get(w)!,
@@ -103,7 +140,12 @@ const buildPuzzle = (words: string[]): PuzzleLayout => {
   };
 };
 
-const sameCells = (a: number[], b: number[]) => a.length === b.length && a.every((cell, i) => cell === b[i]);
+// Same set of cells (any tracing order) spelling the word either way
+const sameCells = (a: number[], b: number[]) => {
+  const sa = [...a].sort((x, y) => x - y);
+  const sb = [...b].sort((x, y) => x - y);
+  return sa.length === sb.length && sa.every((cell, i) => cell === sb[i]);
+};
 
 export function WordPuzzle({
   puzzle,
@@ -122,7 +164,7 @@ export function WordPuzzle({
   onSelectDomain?: (domainIdx: number) => void;
   onBackToSubjects?: () => void;
 }) {
-  const [layout, setLayout] = useState<PuzzleLayout>(() => buildPuzzle(puzzle.words));
+  const [layout, setLayout] = useState<PuzzleLayout>(() => buildPuzzle(puzzle));
   const [found, setFound] = useState<string[]>([]);
   const [selection, setSelection] = useState<number[]>([]);
   const [hints, setHints] = useState<number[]>([]);
@@ -133,7 +175,7 @@ export function WordPuzzle({
 
   // Reset layout and state whenever the puzzle changes
   useEffect(() => {
-    setLayout(buildPuzzle(puzzle.words));
+    setLayout(buildPuzzle(puzzle));
     setFound([]);
     setSelection([]);
     setHints([]);
@@ -159,7 +201,7 @@ export function WordPuzzle({
   const draggingRef = useRef(false);
   const selectionRef = useRef<number[]>([]);
 
-  const { size, letters, placed } = layout;
+  const { rows, cols, diagonal, letters, placed } = layout;
   const isComplete = found.length === placed.length;
   const foundWords = placed.filter((p) => found.includes(p.answer));
   const foundCellColor = new Map<number, string>();
@@ -217,7 +259,7 @@ export function WordPuzzle({
       updateSelection(current.slice(0, -1));
       return;
     }
-    if (!letters[cell] || current.includes(cell) || foundCellColor.has(cell) || !isAdjacent(last, cell, size)) return;
+    if (!letters[cell] || current.includes(cell) || foundCellColor.has(cell) || !neighbours(last, rows, cols, diagonal).includes(cell)) return;
     updateSelection([...current, cell]);
   };
 
@@ -228,16 +270,17 @@ export function WordPuzzle({
     updateSelection([]);
     if (current.length < 2) return;
 
-    const reversed = [...current].reverse();
+    const spelled = current.map((c) => letters[c]).join("");
+    const reversed = [...spelled].reverse().join("");
     const match = placed.find(
-      (p) => !found.includes(p.answer) && (sameCells(p.cells, current) || sameCells(p.cells, reversed))
+      (p) => !found.includes(p.answer) && (spelled === p.answer || reversed === p.answer) && sameCells(p.cells, current)
     );
     if (match) {
       setFound((prev) => [...prev, match.answer]);
       setLastFound(match);
       setMessage({ ok: true, text: `Well done! You found "${match.label}".` });
     } else {
-      setMessage({ ok: false, text: `"${current.map((c) => letters[c]).join("")}" is not one of the key words. Try again!` });
+      setMessage({ ok: false, text: `"${spelled}" is not one of the key words. Try again!` });
     }
   };
 
@@ -262,7 +305,7 @@ export function WordPuzzle({
   };
 
   const newPuzzle = () => {
-    setLayout(buildPuzzle(puzzle.words));
+    setLayout(buildPuzzle(puzzle));
     setFound([]);
     setHints([]);
     setMessage(null);
@@ -331,7 +374,7 @@ export function WordPuzzle({
       ? "Couldn't save your score right now."
       : null;
 
-  const centre = (cell: number) => `${(cell % size) + 0.5},${Math.floor(cell / size) + 0.5}`;
+  const centre = (cell: number) => `${(cell % cols) + 0.5},${Math.floor(cell / cols) + 0.5}`;
   const hintsLeft = placed.some((p) => !found.includes(p.answer) && !hints.includes(p.cells[1]));
 
   return (
@@ -387,8 +430,9 @@ export function WordPuzzle({
             <Puzzle size={26} />
           </div>
           <h3 className="font-serif text-2xl font-bold text-primary">{puzzle.title}</h3>
+          {puzzle.description && <p className="text-xs text-muted-foreground max-w-xl mx-auto">{puzzle.description}</p>}
           <p className="text-sm text-muted-foreground max-w-md mx-auto">
-            Drag across connected letters (up, down, left or right) to find all {placed.length} hidden words.
+            Drag across connected letters ({diagonal ? "including diagonals" : "up, down, left or right"}) to find all {placed.length} hidden words.
             Each word's first and last letters are highlighted in its colour.
           </p>
         </div>
@@ -429,7 +473,7 @@ export function WordPuzzle({
           </Button>
         </div>
 
-        <div className="grid md:grid-cols-[1fr_220px] gap-8 items-start">
+        <div className={`grid gap-8 items-start ${puzzle.fixed ? "md:grid-cols-[1fr_280px]" : "md:grid-cols-[1fr_220px]"}`}>
           {/* Letter grid */}
           <div className="w-full max-w-md mx-auto">
             {/* Preview of the word being traced (or the word just found, in its colour) */}
@@ -458,7 +502,8 @@ export function WordPuzzle({
               )}
             </div>
             <div
-              className="relative aspect-square select-none touch-none rounded-2xl bg-muted/60 border border-border/80 shadow-inner"
+              className="relative select-none touch-none rounded-2xl bg-muted/60 border border-border/80 shadow-inner"
+              style={{ aspectRatio: `${cols} / ${rows}` }}
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
@@ -482,7 +527,7 @@ export function WordPuzzle({
                 </div>
               )}
               {/* Lines joining the letters of found words and the current drag */}
-              <svg viewBox={`0 0 ${size} ${size}`} className="absolute inset-0 w-full h-full pointer-events-none">
+              <svg viewBox={`0 0 ${cols} ${rows}`} className="absolute inset-0 w-full h-full pointer-events-none">
                 {foundWords.map((p) => (
                   <polyline
                     key={p.answer}
@@ -508,7 +553,7 @@ export function WordPuzzle({
                 )}
               </svg>
 
-              <div className="relative grid w-full h-full" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }}>
+              <div className="relative grid w-full h-full" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
                 {letters.map((letter, cell) => {
                   const colour = foundCellColor.get(cell);
                   const isSelected = selection.includes(cell);
@@ -557,21 +602,25 @@ export function WordPuzzle({
             <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">Key Words</h4>
             {placed.map((p) => {
               const isFound = found.includes(p.answer);
+              const note = isFound ? p.explanation : p.clue;
               return (
                 <div
                   key={p.answer}
-                  className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-l-4 text-sm transition-colors ${
+                  className={`px-3 py-2 rounded-lg border border-l-4 text-sm transition-colors ${
                     isFound ? "text-white font-semibold" : "bg-card text-muted-foreground"
                   }`}
                   style={isFound ? { backgroundColor: p.color, borderColor: p.color } : { borderLeftColor: p.color }}
                 >
-                  <span className="flex items-center gap-2">
-                    {!isFound && <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: p.color }} />}
-                    <span className={isFound ? "" : "font-mono tracking-widest"}>
-                      {isFound ? p.label : p.label.replace(/[A-Za-z]/g, "_")}
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="flex items-center gap-2 min-w-0">
+                      {!isFound && <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: p.color }} />}
+                      <span className={isFound ? "break-all" : "font-mono tracking-widest break-all"}>
+                        {isFound ? p.label : p.label.replace(/[A-Za-z0-9]/g, "_")}
+                      </span>
                     </span>
-                  </span>
-                  <span className="text-[11px] opacity-80">{p.answer.length}</span>
+                    <span className="text-[11px] opacity-80">{p.answer.length}</span>
+                  </div>
+                  {note && <p className="mt-1 text-xs font-normal leading-snug opacity-90">{note}</p>}
                 </div>
               );
             })}

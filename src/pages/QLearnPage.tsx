@@ -39,6 +39,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WordPuzzle, WordPuzzleData } from "@/components/ui/word-puzzle";
+import { AI_PUZZLES, ML_PUZZLES, DATA_SCIENCE_PUZZLES, PYTHON_PUZZLES } from "@/data/qlearnPuzzles";
 import { VisitorAccessModal } from "@/components/ui/VisitorAccessModal";
 import { PdfPreviewModal } from "@/components/ui/PdfPreviewModal";
 import { VisitorProfileBadge } from "@/components/ui/VisitorProfileBadge";
@@ -91,52 +92,9 @@ const getModuleOutcomes = (mod: ModuleData): string[] => {
 
 // Puzzles per domain (shown in the Puzzles tab of every module in that domain)
 const DOMAIN_PUZZLES: Record<string, WordPuzzleData[]> = {
-  "ai": [
-    {
-      id: "ai-key-words",
-      title: "Figure out the Key Words in Artificial Intelligence",
-      words: ["Heuristics", "Knowledge Base", "Inference", "Search", "Perception", "Robotics", "Turing Test"],
-    },
-  ],
-  "machine-learning": [
-    {
-      id: "machine-learning-key-words",
-      title: "Figure out the Key Words in Machine Learning",
-      words: ["Supervised", "Clustering", "Overfitting", "Gradient Descent", "Classification", "Validation"],
-    },
-  ],
-  "data-science": [
-    {
-      id: "data-science-unit-1",
-      title: "Unit 1: Python Basics & Programming Concepts",
-      words: ["PYTHON", "STRINGS", "TUPLES", "LOOPS", "FUNCTIONS", "CLASSES", "MODULES", "SCOPES"],
-    },
-    {
-      id: "data-science-unit-2",
-      title: "Unit 2: Python Tools for Data Handling (GUI, APIs, DB)",
-      words: ["TKINTER", "JUPYTER", "REQUESTS", "SCRAPING", "SQL", "DATABASES", "SQLITE", "JSON"],
-    },
-    {
-      id: "data-science-unit-3",
-      title: "Unit 3: Pandas and NumPy Data Structures",
-      words: ["NUMPY", "ARRAYS", "PANDAS", "INDEXING", "STATISTICS", "MISSINGDATA", "FILEIO", "ELEMENTWISE"],
-    },
-    {
-      id: "data-science-unit-4",
-      title: "Unit 4: Data Preprocessing & Visualization",
-      words: ["DATALOADING", "WRANGLING", "MERGING", "RESHAPING", "GROUPBY", "AGGREGATION", "MATPLOTLIB", "SEABORN"],
-    },
-    {
-      id: "data-science-unit-5",
-      title: "Unit 5: Machine Learning for Data Science",
-      words: ["SUPERVISED", "UNSUPERVISED", "REGRESSION", "CLUSTERING", "DECISIONTREES", "KMEANS", "PCA", "OVERFITTING"],
-    },
-    {
-      id: "data-science-key-words",
-      title: "Data Science Core Essentials",
-      words: ["Analytics", "Regression", "Wrangling", "Visualization", "Statistics", "Hypothesis", "Pipeline"],
-    },
-  ],
+  "ai": AI_PUZZLES,
+  "machine-learning": ML_PUZZLES,
+  "data-science": [...DATA_SCIENCE_PUZZLES, ...PYTHON_PUZZLES],
   "deep-learning": [
     {
       id: "deep-learning-key-words",
