@@ -65,10 +65,17 @@ export default function AdminVisitors() {
     return { total, uniqueEmails, courseVisits, puzzleVisits, lastVisit };
   }, [logs]);
 
-  const collegeCodes = useMemo(
-    () => [...new Set(logs.map(getCollegeCode).filter(Boolean))].sort(),
-    [logs]
-  );
+  // Unique visitors per college code, e.g. { JNTU: 12 }
+  const collegeCounts = useMemo(() => {
+    const visitors: Record<string, Set<string>> = {};
+    logs.forEach((l) => {
+      const code = getCollegeCode(l);
+      if (code) (visitors[code] ??= new Set()).add(l.visitor_email.toLowerCase());
+    });
+    return Object.entries(visitors)
+      .map(([code, set]) => [code, set.size] as const)
+      .sort(([a], [b]) => a.localeCompare(b));
+  }, [logs]);
 
   // Filtered Logs
   const filteredLogs = useMemo(() => {
@@ -348,12 +355,32 @@ grant select, insert on public.visitor_logs to anon, authenticated;`;
             className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-[#0B132B] border border-[#111C3D] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/30"
           >
             <option value="all">All colleges</option>
-            {collegeCodes.map((c) => (
-              <option key={c} value={c}>{c}</option>
+            {collegeCounts.map(([c, n]) => (
+              <option key={c} value={c}>{c} ({n} {n === 1 ? "visitor" : "visitors"})</option>
             ))}
           </select>
         </div>
       </div>
+
+      {/* VISITORS PER COLLEGE */}
+      {collegeCounts.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 mb-6">
+          <span className="text-xs text-[#64748B] font-medium">Visitors per college:</span>
+          {collegeCounts.map(([c, n]) => (
+            <button
+              key={c}
+              onClick={() => setFilterCollege(filterCollege === c ? "all" : c)}
+              className={`px-3 py-1 rounded-full text-xs font-semibold border transition-all ${
+                filterCollege === c
+                  ? "bg-[#111C3D] text-[#C59B27] border-[#111C3D]"
+                  : "bg-white text-[#0B132B] border-[#E7E2D8] hover:border-[#C59B27]"
+              }`}
+            >
+              <span className="font-mono">{c}</span> · {n}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* TABLE / CONTENT */}
       <div className="rounded-2xl bg-white border border-[#E7E2D8] shadow-xs overflow-hidden">
