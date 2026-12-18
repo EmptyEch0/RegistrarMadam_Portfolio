@@ -23,6 +23,7 @@ import {
   getVisitorLogs,
   clearAllVisitorLogs,
   exportVisitorLogsToCSV,
+  getCollegeCode,
   VisitorLog,
 } from "@/lib/visitorTracking";
 
@@ -358,6 +359,7 @@ grant select, insert on public.visitor_logs to anon, authenticated;`;
               <thead className="bg-[#FAF8F5] border-b border-[#E7E2D8] text-[11px] font-bold text-[#0B132B] uppercase tracking-wider">
                 <tr>
                   <th className="py-3.5 px-4">Visitor</th>
+                  <th className="py-3.5 px-4">College Code</th>
                   <th className="py-3.5 px-4">Email</th>
                   <th className="py-3.5 px-4">Item Accessed</th>
                   <th className="py-3.5 px-4">Type</th>
@@ -387,6 +389,17 @@ grant select, insert on public.visitor_logs to anon, authenticated;`;
                             </div>
                           </div>
                         </div>
+                      </td>
+
+                      {/* College Code */}
+                      <td className="py-3.5 px-4">
+                        {getCollegeCode(log) ? (
+                          <span className="inline-block px-2 py-0.5 rounded-md bg-[#111C3D] text-[#C59B27] font-mono text-xs font-bold">
+                            {getCollegeCode(log)}
+                          </span>
+                        ) : (
+                          <span className="text-[#64748B]">—</span>
+                        )}
                       </td>
 
                       {/* Email */}

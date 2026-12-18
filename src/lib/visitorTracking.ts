@@ -219,15 +219,23 @@ export async function clearAllVisitorLogs(): Promise<void> {
 }
 
 /**
+ * College code of an anonymous visitor ("JNTU-Likhith" -> "JNTU"); "" for signed-in students and older entries
+ */
+export function getCollegeCode(log: VisitorLog): string {
+  return log.visitor_email.endsWith("@visitor.qlearn") ? log.visitor_name.split("-")[0] : "";
+}
+
+/**
  * Export logs as a CSV file
  */
 export function exportVisitorLogsToCSV(logs: VisitorLog[]): void {
   if (!logs || logs.length === 0) return;
 
-  const headers = ["ID", "Visitor Name", "Visitor Email", "Accessed Item", "Type", "Date and Time (UTC)"];
+  const headers = ["ID", "Visitor Name", "College Code", "Visitor Email", "Accessed Item", "Type", "Date and Time (UTC)"];
   const rows = logs.map((l) => [
     `"${l.id}"`,
     `"${l.visitor_name.replace(/"/g, '""')}"`,
+    `"${getCollegeCode(l)}"`,
     `"${l.visitor_email.replace(/"/g, '""')}"`,
     `"${l.accessed_item.replace(/"/g, '""')}"`,
     `"${l.access_type}"`,
