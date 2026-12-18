@@ -33,6 +33,7 @@ export default function AdminVisitors() {
   const [isCloudSynced, setIsCloudSynced] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [filterType, setFilterType] = useState<"all" | "course" | "puzzle">("all");
+  const [filterCollege, setFilterCollege] = useState("all");
   const [showSqlModal, setShowSqlModal] = useState(false);
   const [copiedSql, setCopiedSql] = useState(false);
 
@@ -64,6 +65,11 @@ export default function AdminVisitors() {
     return { total, uniqueEmails, courseVisits, puzzleVisits, lastVisit };
   }, [logs]);
 
+  const collegeCodes = useMemo(
+    () => [...new Set(logs.map(getCollegeCode).filter(Boolean))].sort(),
+    [logs]
+  );
+
   // Filtered Logs
   const filteredLogs = useMemo(() => {
     return logs.filter((log) => {
@@ -77,9 +83,11 @@ export default function AdminVisitors() {
         log.visitor_email.toLowerCase().includes(q) ||
         log.accessed_item.toLowerCase().includes(q);
 
-      return matchesType && matchesSearch;
+      const matchesCollege = filterCollege === "all" || getCollegeCode(log) === filterCollege;
+
+      return matchesType && matchesSearch && matchesCollege;
     });
-  }, [logs, searchQuery, filterType]);
+  }, [logs, searchQuery, filterType, filterCollege]);
 
   const handleClear = async () => {
     if (
@@ -333,6 +341,17 @@ grant select, insert on public.visitor_logs to anon, authenticated;`;
           >
             <Gamepad2 size={13} /> Puzzles ({stats.puzzleVisits})
           </button>
+          <select
+            value={filterCollege}
+            onChange={(e) => setFilterCollege(e.target.value)}
+            aria-label="Filter by college code"
+            className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-[#0B132B] border border-[#111C3D] focus:outline-none focus:ring-2 focus:ring-[#C59B27]/30"
+          >
+            <option value="all">All colleges</option>
+            {collegeCodes.map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
         </div>
       </div>
 
