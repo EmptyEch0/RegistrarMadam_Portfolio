@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { User, Mail, GraduationCap, Gamepad2, Sparkles, X, ArrowRight, ShieldCheck } from "lucide-react";
+import { User, Building2, GraduationCap, Gamepad2, Sparkles, X, ArrowRight, ShieldCheck } from "lucide-react";
 import { saveVisitorProfile, logVisitorAccess, VisitorProfile } from "@/lib/visitorTracking";
 
 interface VisitorAccessModalProps {
@@ -21,7 +21,7 @@ export function VisitorAccessModal({
   canDismiss = true,
 }: VisitorAccessModalProps) {
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+  const [college, setCollege] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -29,24 +29,27 @@ export function VisitorAccessModal({
     e.preventDefault();
     setError("");
 
-    const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
+    const trimmedName = name.trim().replace(/\s+/g, " ");
+    const code = college.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
 
     if (!trimmedName || trimmedName.length < 2) {
       setError("Please enter your name (at least 2 characters).");
       return;
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!trimmedEmail || !emailRegex.test(trimmedEmail)) {
-      setError("Please enter a valid email address.");
+    if (code.length < 2) {
+      setError("Please enter your college code (e.g. JNTU).");
       return;
     }
+
+    // Shown to admin as e.g. "JNTU-Likhith"; email follows the "<id>@student.portal" pattern used for students
+    const displayName = `${code}-${trimmedName}`;
+    const visitorEmail = `${displayName.toLowerCase().replace(/[^a-z0-9-]/g, "")}@visitor.qlearn`;
 
     setLoading(true);
     try {
       // 1. Save profile
-      const profile = saveVisitorProfile(trimmedName, trimmedEmail);
+      const profile = saveVisitorProfile(displayName, visitorEmail);
 
       // 2. Log access immediately
       await logVisitorAccess(targetItem, targetType);
@@ -56,7 +59,7 @@ export function VisitorAccessModal({
     } catch (err) {
       console.error("Error in visitor submission:", err);
       // Still allow visitor in even if logging had an issue
-      const profile = saveVisitorProfile(trimmedName, trimmedEmail);
+      const profile = saveVisitorProfile(displayName, visitorEmail);
       onSuccess(profile);
     } finally {
       setLoading(false);
@@ -110,7 +113,7 @@ export function VisitorAccessModal({
           </div>
 
           <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-            Enter your name and email to explore the interactive courses, domain roadmaps, and word puzzles. 
+            Enter your college code and name to explore the interactive courses, domain roadmaps, and word puzzles. 
             <span className="font-semibold text-foreground/90"> No password required!</span>
           </p>
 
@@ -126,6 +129,29 @@ export function VisitorAccessModal({
               </motion.div>
             )}
 
+            {/* College Code Input */}
+            <div>
+              <label htmlFor="visitor-college" className="block text-xs font-semibold text-foreground mb-1.5">
+                College Code <span className="text-rose-500">*</span>
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted-foreground">
+                  <Building2 size={16} />
+                </div>
+                <input
+                  id="visitor-college"
+                  type="text"
+                  required
+                  autoFocus
+                  maxLength={12}
+                  placeholder="e.g. JNTU"
+                  value={college}
+                  onChange={(e) => setCollege(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""))}
+                  className="w-full pl-10 pr-4 py-2.5 bg-background border border-border rounded-xl text-sm uppercase focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition-all"
+                />
+              </div>
+            </div>
+
             {/* Name Input */}
             <div>
               <label htmlFor="visitor-name" className="block text-xs font-semibold text-foreground mb-1.5">
@@ -139,8 +165,7 @@ export function VisitorAccessModal({
                   id="visitor-name"
                   type="text"
                   required
-                  autoFocus
-                  placeholder="e.g. Ramesh Kumar"
+                  placeholder="e.g. Likhith"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   className="w-full pl-10 pr-4 py-2.5 bg-background border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition-all"
@@ -148,25 +173,12 @@ export function VisitorAccessModal({
               </div>
             </div>
 
-            {/* Email Input */}
-            <div>
-              <label htmlFor="visitor-email" className="block text-xs font-semibold text-foreground mb-1.5">
-                Your Email Address <span className="text-rose-500">*</span>
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted-foreground">
-                  <Mail size={16} />
-                </div>
-                <input
-                  id="visitor-email"
-                  type="email"
-                  required
-                  placeholder="e.g. ramesh@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 bg-background border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition-all"
-                />
-              </div>
+            {/* Live ID preview */}
+            <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-[11px] text-muted-foreground flex items-center justify-between">
+              <span>You'll appear as:</span>
+              <span className="font-mono font-semibold text-foreground truncate max-w-[220px]">
+                {(college || "JNTU")}-{name.trim() || "Likhith"}
+              </span>
             </div>
 
             {/* Target Item Pill */}

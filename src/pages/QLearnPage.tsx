@@ -367,7 +367,11 @@ export default function QLearnPage({ isAdminPortal = false }: { isAdminPortal?: 
         const foundIdx = domainList.findIndex(
           (d) => d.id.toLowerCase() === subjectParam.toLowerCase() || d.name.toLowerCase().includes(subjectParam.toLowerCase())
         );
-        if (foundIdx !== -1) {
+        if (foundIdx !== -1 && !isAdminPortal && !getSavedVisitor()) {
+          // Direct link opened by an anonymous visitor: ask for college code + name first
+          setActiveDomainIndex(null);
+          askVisitor(`Puzzle: ${domainList[foundIdx].name}`, "puzzle", () => setActiveDomainIndex(foundIdx));
+        } else if (foundIdx !== -1) {
           setActiveDomainIndex(foundIdx);
           setPuzzleModalOpen(false);
         } else {
@@ -896,17 +900,26 @@ export default function QLearnPage({ isAdminPortal = false }: { isAdminPortal?: 
     }
   };
 
-  // Switch domain handler - courses open freely without login prompt
+  // Visitors without a profile (not signed in) must enter college code + name first
+  const askVisitor = (label: string, type: "course" | "puzzle", action: () => void) => {
+    setTargetItemPrompt(label);
+    setTargetTypePrompt(type);
+    setPendingAction(() => action);
+    setVisitorModalOpen(true);
+  };
+
+  // Switch domain handler - signed-in students/known visitors go straight in
   const handleDomainSelect = (idx: number) => {
     const domainList = domains.length > 0 ? domains : DEFAULT_DOMAINS;
     const domain = domainList[idx];
     const targetLabel = domain ? `Course: ${domain.name}` : "Course Module";
 
     if (!isAdminPortal) {
-      const visitor = getSavedVisitor();
-      if (visitor) {
-        logVisitorAccess(targetLabel, "course");
+      if (!getSavedVisitor()) {
+        askVisitor(targetLabel, "course", () => handleDomainSelect(idx));
+        return;
       }
+      logVisitorAccess(targetLabel, "course");
     }
 
     setActiveDomainIndex(idx);
@@ -925,10 +938,11 @@ export default function QLearnPage({ isAdminPortal = false }: { isAdminPortal?: 
     const targetLabel = domain ? `Puzzle: ${domain.name}` : "Word Connect Puzzle";
 
     if (!isAdminPortal) {
-      const visitor = getSavedVisitor();
-      if (visitor) {
-        logVisitorAccess(targetLabel, "puzzle");
+      if (!getSavedVisitor()) {
+        askVisitor(targetLabel, "puzzle", () => handlePlayPuzzle(domainIdx));
+        return;
       }
+      logVisitorAccess(targetLabel, "puzzle");
     }
 
     setActiveDomainIndex(domainIdx);
